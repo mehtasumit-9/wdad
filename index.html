@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 🎂</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #fff0f5, #ffe6f0);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+
+.card {
+  background: white;
+  padding: 40px 30px;
+  border-radius: 30px;
+  text-align: center;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 20px 40px rgba(255, 105, 180, 0.25);
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+  color: #ff4f8b;
+  font-size: 32px;
+}
+
+.name {
+  font-size: 26px;
+  font-weight: bold;
+  color: #ff77a9;
+}
+
+
+.photo {
+  width: 170px;
+  height: 170px;
+  margin: 20px auto;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid #ff77a9;
+  box-shadow: 0 0 25px rgba(255, 119, 169, 0.6);
+  opacity: 0;
+  transform: scale(0.4);
+  transition: 1s ease;
+}
+
+.photo.show {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+button {
+  margin-top: 20px;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #ff4f8b, #ff9ac7);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(255, 79, 139, 0.4);
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+}
+
+
+.message {
+  display: none;
+  margin-top: 20px;
+  font-size: 16px;
+  color: #666;
+  line-height: 1.6;
+}
+
+
+select {
+  margin-top: 25px;
+  padding: 12px 15px;
+  border-radius: 15px;
+  border: 2px solid #ffb6d1;
+  font-size: 15px;
+  cursor: pointer;
+  outline: none;
+}
+
+audio {
+  width: 100%;
+  margin-top: 15px;
+  border-radius: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>🎉 Happy Birthday 🎂</h1>
+  <div class="name">Aaysha 💖</div>
+
+  <div class="photo" id="photo">
+    <img src="Screenshot_2026-01-02-21-59-53-486_com.instagram.android.jpg" alt="Birthday Photo">
+  </div>
+
+  <button onclick="openSurprise()">🎁 Click Here</button>
+
+  <div class="message" id="message">
+    (Party de rahi isliye mehnat ki hai)
+    <br>
+    May your life be filled with love, joy, and beautiful moments 🌸  
+    You deserve all the happiness 💕
+  </div>
+
+  <select onchange="playSong(this.value)">
+    <option value="">🎵 Select Birthday Song</option>
+    <option value="1">Happy Birthday – 1</option>
+    <option value="2">Happy Birthday – 2</option>
+    <option value="3">Happy Birthday – 3</option>
+    
+  </select>
+
+  <audio id="player" controls></audio>
+</div>
+
+
+<audio id="pop">
+  <source src="https://www.soundjay.com/buttons/sounds/button-16.mp3">
+</audio>
+
+<script>
+function openSurprise() {
+  document.getElementById("pop").play();
+  document.getElementById("photo").classList.add("show");
+  document.getElementById("message").style.display = "block";
+}
+
+function playSong(val) {
+  const player = document.getElementById("player");
+
+  const songs = {
+    1: "Nyah! arigato - tokyo - Leat'eq (you can eat the girl)  lyrics (tik tok song).mp3",
+    2: "Rarin - Kompa (Sped Up) (Official Lyric Video).mp3",
+    3: "Pretending.mp3",
+    
+    
+  };
+
+  if (songs[val]) {
+    player.src = songs[val];
+    player.play();
+  }
+}
+</script>
+
+</body>
+</html>
